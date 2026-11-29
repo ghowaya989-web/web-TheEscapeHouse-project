@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Achievements - EscapeVerse</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <h2>ESCAPEVERSE</h2>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="how-to-play.html">How to Play</a>
+                <a href="achievements.html" class="active">Achievements</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="info-page">
+
+        <div class="page-heading">
+            <p>YOUR PROFILE</p>
+            <h1>ACHIEVEMENTS</h1>
+            <p>Track your progress, your best times and the badges you earned.</p>
+        </div>
+
+        <!-- Player stats -->
+        <section class="info-section">
+            <h2>PLAYER STATS</h2>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span id="total-xp">0</span>
+                    <p>TOTAL XP</p>
+                </div>
+
+                <div class="stat-box">
+                    <span id="levels-done">0 / 5</span>
+                    <p>LEVELS ESCAPED</p>
+                </div>
+
+                <div class="stat-box">
+                    <span id="badges-count">0</span>
+                    <p>BADGES EARNED</p>
+                </div>
+            </div>
+
+            <div class="progress-bar" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- Badges -->
+        <section class="info-section">
+            <h2>BADGES</h2>
+            <div class="card-grid" id="badges"></div>
+        </section>
+
+        <!-- Best times -->
+        <section class="info-section">
+            <h2>BEST ESCAPE TIMES</h2>
+
+            <table class="level-table">
+                <thead>
+                    <tr>
+                        <th>LEVEL</th>
+                        <th>ROOM</th>
+                        <th>BEST XP</th>
+                        <th>BEST TIME</th>
+                    </tr>
+                </thead>
+                <tbody id="level-rows"></tbody>
+            </table>
+
+            <button class="reset-button" id="reset-button" type="button">
+                RESET PROGRESS
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EscapeVerse | Web Programming Project 2026</p>
+    </footer>
+
+    <script src="achievements.js"></script>
+
+</body>
+</html>

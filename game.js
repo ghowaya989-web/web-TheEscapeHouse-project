@@ -235,13 +235,35 @@ function inspectDoor() {
     puzzleArea.append(input, button);
 }
 
+// Save best score / best time for a level
+function saveLevelStats(level, earnedXP, secondsUsed) {
+    const xpKey = "escapeverseXP_" + level;
+    const timeKey = "escapeverseBestTime_" + level;
+
+    const bestXP = Number(localStorage.getItem(xpKey)) || 0;
+    localStorage.setItem(xpKey, String(Math.max(bestXP, earnedXP)));
+
+    const bestTime = Number(localStorage.getItem(timeKey));
+    if (!bestTime || secondsUsed < bestTime) {
+        localStorage.setItem(timeKey, String(secondsUsed));
+    }
+}
+
 // Winning
 function winGame() {
     gameOver = true;
     clearInterval(timerInterval);
 
     addXP(200);
-    localStorage.setItem("escapeverseUnlockedLevel", "2");
+
+    // Unlock Level 2 without lowering progress if the player replays Level 1
+    const savedLevel =
+        Number(localStorage.getItem("escapeverseUnlockedLevel")) || 1;
+    localStorage.setItem("escapeverseUnlockedLevel",
+        String(Math.max(savedLevel, 2)));
+
+    // Save best XP and best time for the Achievements page
+    saveLevelStats(1, xp, GAME_TIME - timeLeft);
 
     closeModal();
 

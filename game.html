@@ -106,10 +106,141 @@
                     🔐
                 </button>
 
+                <!-- LEVEL 2: HAUNTED LIBRARY objects (shown by library.js) -->
+                <button class="hotspot bookshelf library-object"
+                        data-object="bookshelf"
+                        aria-label="Examine bookshelf"
+                        type="button" hidden>
+                    📚
+                </button>
+
+                <button class="hotspot clock library-object"
+                        data-object="clock"
+                        aria-label="Examine old clock"
+                        type="button" hidden>
+                    🕰️
+                </button>
+
+                <button class="hotspot manuscript library-object"
+                        data-object="manuscript"
+                        aria-label="Examine manuscript"
+                        type="button" hidden>
+                    📜
+                </button>
+
+                <button class="hotspot library-door library-object"
+                        data-object="library-door"
+                        aria-label="Examine library exit"
+                        type="button" hidden>
+                    🔐
+                </button>
+
+
+                <!-- LEVEL 3: PHARAOH'S TOMB objects (shown by tomb.js) -->
+                <button class="hotspot tomb-wall tomb-object"
+                        data-object="wall"
+                        aria-label="Examine hieroglyph wall"
+                        type="button" hidden>
+                    👁️
+                </button>
+
+                <button class="hotspot tomb-statue tomb-object"
+                        data-object="statue"
+                        aria-label="Examine Anubis statue"
+                        type="button" hidden>
+                    🗿
+                </button>
+
+                <button class="hotspot tomb-sarcophagus tomb-object"
+                        data-object="sarcophagus"
+                        aria-label="Examine sarcophagus"
+                        type="button" hidden>
+                    ⚰️
+                </button>
+
+                <button class="hotspot tomb-tiles tomb-object"
+                        data-object="tiles"
+                        aria-label="Examine stone tiles"
+                        type="button" hidden>
+                    🧱
+                </button>
+
+                <button class="hotspot tomb-door tomb-object"
+                        data-object="tomb-door"
+                        aria-label="Examine Pharaoh's gate"
+                        type="button" hidden>
+                    🔐
+                </button>
+
+                <!-- LEVEL 4: SPACE STATION objects (shown by space.js) -->
+                <button class="hotspot space-log space-object"
+                        data-object="log"
+                        aria-label="Read captain's log"
+                        type="button" hidden>
+                    💾
+                </button>
+
+                <button class="hotspot space-panel space-object"
+                        data-object="panel"
+                        aria-label="Examine circuit panel"
+                        type="button" hidden>
+                    ⚡
+                </button>
+
+                <button class="hotspot space-radio space-object"
+                        data-object="radio"
+                        aria-label="Examine radio"
+                        type="button" hidden>
+                    📡
+                </button>
+
+                <button class="hotspot space-oxygen space-object"
+                        data-object="oxygen"
+                        aria-label="Examine oxygen tanks"
+                        type="button" hidden>
+                    🧯
+                </button>
+
+                <button class="hotspot space-door space-object"
+                        data-object="airlock"
+                        aria-label="Examine airlock door"
+                        type="button" hidden>
+                    🔐
+                </button>
+
+                <!-- LEVEL 5: FINAL VAULT objects (shown by vault.js) -->
+                <button class="hotspot vault-files vault-object"
+                        data-object="files"
+                        aria-label="Search case files"
+                        type="button" hidden>
+                    🗄️
+                </button>
+
+                <button class="hotspot vault-terminal vault-object"
+                        data-object="terminal"
+                        aria-label="Use archive terminal"
+                        type="button" hidden>
+                    🖥️
+                </button>
+
+                <button class="hotspot vault-camera vault-object"
+                        data-object="camera"
+                        aria-label="Examine security system"
+                        type="button" hidden>
+                    🎥
+                </button>
+
+                <button class="hotspot vault-keypad vault-object"
+                        data-object="keypad"
+                        aria-label="Use vault keypad"
+                        type="button" hidden>
+                    🔢
+                </button>
+
             </div>
 
             <!-- Game Instructions -->
-            <p class="game-instructions">
+            <p class="game-instructions" id="game-instructions">
                 Click objects inside the laboratory to discover clues
                 and unlock the exit before time runs out.
             </p>
@@ -158,73 +289,38 @@
 
     </div>
 
-    
+    <!-- Level loader: picks the right script for ?level=N -->
     <script>
-        const selectedLevel = new URLSearchParams(
-            window.location.search
-        ).get("level");
+        const selectedLevel = Number(
+            new URLSearchParams(window.location.search).get("level")
+        ) || 1;
 
-        const levelScript = document.createElement("script");
+        // Highest level the player has unlocked (saved in the browser)
+        const unlockedLevel = Number(
+            localStorage.getItem("escapeverseUnlockedLevel")
+        ) || 1;
 
-        if (selectedLevel === "2") {
-            levelScript.src = "library.js";
+        const levelScripts = {
+            1: "game.js",
+            2: "library.js",
+            3: "tomb.js",
+            4: "space.js",
+            5: "vault.js"
+        };
+
+        if (selectedLevel > unlockedLevel) {
+            // Stop players from skipping levels by editing the URL
+            alert("This room is still locked! Escape the previous level first.");
+            window.location.href = "rooms.html";
+        } else if (!levelScripts[selectedLevel]) {
+            // Unknown level number in the URL
+            window.location.href = "rooms.html";
         } else {
-            levelScript.src = "game.js";
+            const levelScript = document.createElement("script");
+            levelScript.src = levelScripts[selectedLevel];
+            document.body.appendChild(levelScript);
         }
-
-        document.body.appendChild(levelScript);
     </script>
-
-    <button class="hotspot door"
-        data-object="door"
-        aria-label="Examine locked door"
-        type="button">
-    🔐
-</button>
-
-    <!-- LEVEL 2: HAUNTED LIBRARY -->
-
-    <button class="hotspot bookshelf library-object"
-            data-object="bookshelf"
-            type="button" hidden>
-        📚
-    </button>
-
-    <button class="hotspot clock library-object"
-            data-object="clock"
-            type="button" hidden>
-        🕰️
-    </button>
-
-    <button class="hotspot manuscript library-object"
-            data-object="manuscript"
-            type="button" hidden>
-        📜
-    </button>
-
-    <button class="hotspot library-door library-object"
-            data-object="library-door"
-            type="button" hidden>
-        🔐
-    </button>
-
-    <script>
-        const selectedLevel = new URLSearchParams(
-            window.location.search
-        ).get("level");
-
-        const levelScript = document.createElement("script");
-
-        if (selectedLevel === "2") {
-            levelScript.src = "library.js";
-        } else {
-            levelScript.src = "game.js";
-        }
-
-        document.body.appendChild(levelScript);
-    </script>
-
-
 
 </body>
 </html>

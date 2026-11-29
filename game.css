@@ -329,8 +329,9 @@
         font-size: 34px;
     }
 
+    /* Keep 16:9 on mobile so hotspots stay on their objects */
     .room-scene {
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 16 / 9;
     }
 
     .hotspot {
@@ -388,3 +389,267 @@
     left: 88%;
 }
 
+
+/* =========================================
+   LEVELS 3-5: HOTSPOT POSITIONS
+   ========================================= */
+
+/* Level 3 - Pharaoh's Tomb */
+.hotspot.tomb-wall        { top: 13%; left: 8%; }
+.hotspot.tomb-statue      { top: 27%; left: 29%; }
+.hotspot.tomb-sarcophagus { top: 72%; left: 30%; }
+.hotspot.tomb-tiles       { top: 72%; left: 66%; }
+.hotspot.tomb-door        { top: 34%; left: 68%; }
+
+/* Level 4 - Space Station */
+.hotspot.space-log        { top: 45%; left: 9%; }
+.hotspot.space-door       { top: 24%; left: 13%; }
+.hotspot.space-panel      { top: 33%; left: 37%; }
+.hotspot.space-oxygen     { top: 63%; left: 47%; }
+.hotspot.space-radio      { top: 58%; left: 77%; }
+
+/* Level 5 - Final Vault */
+.hotspot.vault-camera     { top: 4%;  left: 24%; }
+.hotspot.vault-keypad     { top: 41%; left: 28%; }
+.hotspot.vault-files      { top: 44%; left: 4%; }
+.hotspot.vault-terminal   { top: 47%; left: 88%; }
+
+/* =========================================
+   LEVELS 3-5: PUZZLE WIDGETS
+   ========================================= */
+
+.puzzle-note {
+    background: #0c080b;
+    border: 1px dashed #87404a;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 14px 0;
+    color: #e6d6c3;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.puzzle-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+/* Hieroglyph memory cards */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+}
+
+#puzzle-area .memory-card {
+    aspect-ratio: 1;
+    padding: 0;
+    font-size: 30px;
+    background: #3b2a14;
+    border: 2px solid #a7843f;
+    color: #f2d58a;
+}
+
+#puzzle-area .memory-card.flipped {
+    background: #f0e2bd;
+    color: #000;
+}
+
+#puzzle-area .memory-card.matched {
+    background: #2f5c3f;
+    border-color: #78e6aa;
+}
+
+/* Stone tiles */
+#puzzle-area .stone-tile {
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    font-size: 32px;
+    background: #5a4a35;
+    border: 3px solid #8b7556;
+}
+
+#puzzle-area .stone-tile.selected {
+    border-color: #ffd36b;
+    box-shadow: 0 0 18px #ffd36b;
+}
+
+/* Circuit wires */
+.wire-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 40px;
+    margin: 18px 0;
+}
+
+#puzzle-area .wire,
+#puzzle-area .port {
+    padding: 10px;
+    font-size: 15px;
+    border: 2px solid transparent;
+}
+
+#puzzle-area .wire.selected {
+    border-color: white;
+    box-shadow: 0 0 14px white;
+}
+
+#puzzle-area .port {
+    background: #222a36;
+}
+
+.connections {
+    color: #9fc7ff;
+    min-height: 24px;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+/* Morse signal light */
+.morse-light {
+    width: 60px;
+    height: 60px;
+    margin: 16px auto;
+    border-radius: 50%;
+    background: #2a1a1a;
+    border: 3px solid #5a2a2a;
+    transition: background 0.05s;
+}
+
+.morse-light.on {
+    background: #ff3b3b;
+    box-shadow: 0 0 35px #ff3b3b;
+}
+
+.morse-code {
+    font-family: monospace;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: #ffb3b3;
+}
+
+/* Laser security pattern */
+.simon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 240px;
+    margin: 18px auto;
+}
+
+#puzzle-area .simon-button {
+    aspect-ratio: 1;
+    padding: 0;
+    opacity: 0.4;
+    border: 2px solid #000;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+#puzzle-area .simon-button.lit {
+    opacity: 1;
+    transform: scale(1.06);
+    box-shadow: 0 0 25px currentColor;
+}
+
+/* Previous codes terminal */
+.archive-form label {
+    display: block;
+    text-align: left;
+    color: #c9baba;
+    margin-top: 10px;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+#puzzle-area .archive-form input {
+    margin: 6px 0;
+    padding: 9px;
+    font-size: 18px;
+}
+
+#puzzle-area .archive-form input.correct {
+    border-color: #78e6aa;
+}
+
+#puzzle-area .archive-form input.wrong {
+    border-color: #ff727a;
+}
+
+/* Vault keypad */
+.code-display {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.code-slot {
+    width: 42px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #09070a;
+    border: 1px solid #87404a;
+    border-radius: 6px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.code-slot.green  { background: #2f7a4a; border-color: #78e6aa; }
+.code-slot.yellow { background: #8a6d1d; border-color: #ffd36b; }
+.code-slot.gray   { background: #333; border-color: #555; }
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+#puzzle-area .keypad button {
+    padding: 14px 0;
+    font-size: 20px;
+}
+
+.attempts {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-top: 12px;
+}
+
+.attempts .code-display {
+    margin: 6px 0;
+}
+
+.attempts .code-slot {
+    width: 30px;
+    height: 36px;
+    font-size: 18px;
+}
+
+@media (max-width: 700px) {
+    .puzzle-content {
+        padding: 34px 16px;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+    #puzzle-area .stone-tile {
+        width: 56px;
+        height: 56px;
+        font-size: 26px;
+    }
+
+    .code-slot {
+        width: 34px;
+        height: 44px;
+        font-size: 22px;
+    }
+}

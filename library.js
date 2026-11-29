@@ -29,8 +29,11 @@ const allHotspots = document.querySelectorAll('.hotspot');
 document.getElementById('level-number').textContent = 'LEVEL 02';
 document.getElementById('level-title').textContent = 'HAUNTED LIBRARY';
 const libraryImage = document.getElementById('room-image');
-libraryImage.src = 'images/library1.png';
+libraryImage.src = 'images/library1.jpg';
 libraryImage.alt = 'Haunted Library escape room';
+document.title = 'Haunted Library - EscapeVerse';
+document.getElementById('game-instructions').textContent =
+    'Click objects inside the library to discover clues and unlock the exit before time runs out.';
 
 // Show library objects only.
 allHotspots.forEach(function (button) {
@@ -78,6 +81,17 @@ function makeLibraryButton(text, onClick) {
     return button;
 }
 
+// Save best XP and best time for the Achievements page
+function saveLibraryStats(earnedXP, secondsUsed) {
+    const bestXP = Number(localStorage.getItem('escapeverseXP_2')) || 0;
+    localStorage.setItem('escapeverseXP_2', String(Math.max(bestXP, earnedXP)));
+
+    const bestTime = Number(localStorage.getItem('escapeverseBestTime_2'));
+    if (!bestTime || secondsUsed < bestTime) {
+        localStorage.setItem('escapeverseBestTime_2', String(secondsUsed));
+    }
+}
+
 function stopLibraryGame(won) {
     libraryFinished = true;
     clearInterval(libraryTimerId);
@@ -89,8 +103,7 @@ function stopLibraryGame(won) {
         showLibraryInventory();
         const savedLevel = Number(localStorage.getItem('escapeverseUnlockedLevel')) || 1;
         localStorage.setItem('escapeverseUnlockedLevel', String(Math.max(savedLevel, 3)));
-        const savedXP = Number(localStorage.getItem('escapeverseLibraryXP')) || 0;
-        localStorage.setItem('escapeverseLibraryXP', String(Math.max(savedXP, libraryXP)));
+        saveLibraryStats(libraryXP, libraryTimeLimit - libraryTimeLeft);
         alert('YOU ESCAPED THE HAUNTED LIBRARY!\nXP: ' + libraryXP + '\nLevel 3 is unlocked!');
         window.location.href = 'rooms.html';
     } else {

@@ -1,0 +1,284 @@
+/* ESCAPEVERSE - HOW TO PLAY & ACHIEVEMENTS PAGES */
+
+.info-page {
+    min-height: 100vh;
+    padding: 70px 6%;
+    background: linear-gradient(180deg, #08080a, #21090c, #08080a);
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-heading > p:first-child {
+    color: #ed535a;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.page-heading h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 78px);
+    color: #d21d27;
+    letter-spacing: 5px;
+    margin: 15px 0;
+}
+
+.page-heading > p:last-child {
+    color: #c9bebe;
+    font-size: 18px;
+}
+
+.info-section {
+    max-width: 1100px;
+    margin: 0 auto 55px;
+}
+
+.info-section > h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: #f1e7e7;
+    margin-bottom: 22px;
+    border-left: 4px solid #d21d27;
+    padding-left: 14px;
+}
+
+/* Cards grid */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.info-card {
+    background: #130e12;
+    border: 1px solid #64242a;
+    border-radius: 10px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #a008124d;
+}
+
+.info-card .icon {
+    font-size: 34px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    color: #b9adad;
+    line-height: 1.6;
+}
+
+/* Steps */
+
+.steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 14px;
+}
+
+.steps li {
+    counter-increment: step;
+    background: #130e12;
+    border: 1px solid #3d1a1f;
+    border-radius: 10px;
+    padding: 18px 20px 18px 70px;
+    position: relative;
+    color: #d8cccc;
+    line-height: 1.6;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #920e18;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* FAQ */
+
+.faq details {
+    background: #130e12;
+    border: 1px solid #3d1a1f;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.faq summary {
+    cursor: pointer;
+    padding: 18px 22px;
+    font-weight: 700;
+    font-size: 17px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    color: #e34951;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq details p {
+    padding: 0 22px 20px;
+    color: #b9adad;
+    line-height: 1.6;
+}
+
+/* Achievements: stats */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+}
+
+.stat-box {
+    background: #130e12;
+    border: 1px solid #64242a;
+    border-radius: 10px;
+    padding: 26px;
+    text-align: center;
+}
+
+.stat-box span {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #e34951;
+    letter-spacing: 2px;
+}
+
+.stat-box p {
+    color: #b9adad;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.progress-bar {
+    margin-top: 26px;
+    height: 14px;
+    background: #2a1418;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #920e18, #ed535a);
+    transition: width 1s ease;
+}
+
+/* Badges */
+
+.badge.locked {
+    opacity: 0.35;
+    filter: grayscale(1);
+}
+
+.badge .status {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #78e6aa;
+}
+
+.badge.locked .status {
+    color: #888;
+}
+
+/* Level table */
+
+.level-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #130e12;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.level-table th,
+.level-table td {
+    padding: 16px 18px;
+    text-align: left;
+    border-bottom: 1px solid #2c1519;
+}
+
+.level-table th {
+    background: #1d0c10;
+    color: #e34951;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.level-table td {
+    color: #d8cccc;
+}
+
+.reset-button {
+    margin-top: 26px;
+    background: transparent;
+    color: #e34951;
+    border: 1px solid #e34951;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: 2px;
+}
+
+.reset-button:hover {
+    background: #920e18;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .info-page {
+        padding: 45px 5%;
+    }
+
+    .level-table th,
+    .level-table td {
+        padding: 12px 10px;
+        font-size: 14px;
+    }
+}

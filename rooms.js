@@ -26,6 +26,12 @@ levelCards.forEach(function(card) {
         playButton.textContent = "ENTER ROOM";
         playButton.removeAttribute("aria-disabled");
 
+        // Mark rooms the player already escaped
+        if (localStorage.getItem("escapeverseBestTime_" + level)) {
+            card.querySelector(".level-info p").textContent += " • ✔ ESCAPED";
+            playButton.textContent = "PLAY AGAIN";
+        }
+
     } else {
 
         card.classList.add("locked");
