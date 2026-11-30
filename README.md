@@ -75,9 +75,11 @@ https://dancing-raindrop-516bb9.netlify.app/
 The source code is available in this GitHub repository.
 
 ## Team Members:
-1- shaikha alketbi
-2- Ghowaia Hassan  
-3- Hanwa Abdullaa
+1 - shaikha alketbi
+
+2 - Ghowaia Hassan 
+
+3 - Hanwa Abdullaa
 
 ## Academic Information
 
