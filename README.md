@@ -57,11 +57,11 @@ Use **Reset Progress** on the Achievements page to start again.
 
 ## How to Run
 
-1-Download or clone this repository.
+1 - Download or clone this repository.
 
-2-Open index.html in a web browser.
+2 - Open index.html in a web browser.
 
-3-Select a room and start playing.
+3 - Select a room and start playing.
 
 No installation or additional frameworks are required.
 
