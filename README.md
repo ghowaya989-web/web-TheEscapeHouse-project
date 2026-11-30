@@ -57,11 +57,11 @@ Use **Reset Progress** on the Achievements page to start again.
 
 ## How to Run
 
-1,Download or clone this repository.
+1-Download or clone this repository.
 
-2,Open index.html in a web browser.
+2-Open index.html in a web browser.
 
-3,Select a room and start playing.
+3-Select a room and start playing.
 
 No installation or additional frameworks are required.
 
@@ -75,9 +75,9 @@ https://dancing-raindrop-516bb9.netlify.app/
 The source code is available in this GitHub repository.
 
 ## Team Members:
-1, shaikha alketbi
-2, Ghowaia Hassan  
-3, Hanwa Abdullaa
+1- shaikha alketbi
+2- Ghowaia Hassan  
+3- Hanwa Abdullaa
 
 ## Academic Information
 
