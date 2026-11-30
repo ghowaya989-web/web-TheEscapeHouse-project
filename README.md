@@ -3,6 +3,25 @@
 A 5-level horror escape-room game built with **HTML, CSS and JavaScript** (no frameworks).
 Progress, XP and best times are saved in the browser with `localStorage`.
 
+## Features
+
+- Five interactive horror escape rooms.
+- Different puzzles and challenges for each level.
+- Countdown timer.
+- Hint system and XP rewards.
+- Level unlocking system.
+- Achievements and progress tracking.
+- Browser storage using localStorage.
+
+## Technologies Used
+
+- HTML5 – Website structure.
+- CSS3 – Styling and animations.
+- JavaScript – Game logic and interactivity.
+- localStorage – Saving player progress.
+- GitHub – Source code management.
+- Netlify – Website hosting.
+
 ## Pages
 
 | Page | Files |
@@ -36,7 +55,36 @@ Wrong codes cost time from Level 2 onward, and hints cost XP from Level 2 onward
 
 Use **Reset Progress** on the Achievements page to start again.
 
+## How to Run
+
+1,Download or clone this repository.
+
+2,Open index.html in a web browser.
+
+3,Select a room and start playing.
+
+No installation or additional frameworks are required.
+
 ## Hosting
 
-Static site, no build step. Drag the `EscapeVerse` folder into https://app.netlify.com/drop
-or push it to a GitHub repo and enable GitHub Pages.
+EscapeVerse is hosted on Netlify using a free hosting service. The website is built using HTML, CSS, and JavaScript and can be accessed directly without installation.
+
+Live Website:
+https://dancing-raindrop-516bb9.netlify.app/
+
+The source code is available in this GitHub repository.
+
+## Team Members:
+1, shaikha alketbi
+2, Ghowaia Hassan  
+3, Hanwa Abdullaa
+
+## Academic Information
+
+University of Sharjah
+
+Course: Web Programming
+
+Academic Year: 2026–2027
+
+Project: EscapeVerse
