@@ -74,6 +74,12 @@ https://dancing-raindrop-516bb9.netlify.app/
 
 The source code is available in this GitHub repository.
 
+## Demo Video
+
+A 5-minute demonstration of EscapeVerse, covering the website features, gameplay, and code implementation. Each team member explains their contribution to the project.
+
+**Watch Demo Video:** [Video Link]
+
 ## Team Members:
 1 - shaikha alketbi
 
